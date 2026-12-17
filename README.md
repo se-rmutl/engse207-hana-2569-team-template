@@ -9,7 +9,7 @@
 |---|---|
 | รหัสทีม | S3-T?? · ดูจากอีเมลแชร์ไฟล์ "ENGSE207 2/2569 · สถานะทีม S3-Txx" ที่ทุกคนได้รับหลังลงทะเบียน |
 | ชื่อทีม | ชื่อภาษาอังกฤษเดียวกับในชื่อ repo |
-| ระบบโรงงานที่ใช้เป็นโจทย์ | _ชื่อระบบจำลอง เช่น ระบบเบิกอะไหล่ (ไม่ใช่ชื่อระบบจริงของบริษัท)_ |
+| ระบบโรงงานที่ใช้เป็นโจทย์ | _ชื่อระบบจำลอง เช่น ระบบรายงานของเสียประจำกะ (ไม่ใช่ชื่อระบบจริงของบริษัท และไม่ใช่ระบบเบิกอะไหล่ที่ใช้ฝึกในแล็บ)_ |
 | ไฟล์สถานะทีม | _วางลิงก์ไฟล์จากอีเมลแชร์ไฟล์_ (กำหนดส่ง สถานะการส่ง คะแนนทีม) |
 | แก้ไขคำตอบแบบลงทะเบียน | _วางลิงก์ "แก้ไขคำตอบ" จากหน้าหลังส่งฟอร์ม_ ใช้เมื่อต้องแก้ข้อมูลทีม ไม่ต้องกรอกใหม่ |
 | สมาชิก บทบาท และกติกาทีม | [docs/team-charter.md](docs/team-charter.md) |
@@ -21,10 +21,10 @@
 
 ## เรียนอะไร ทำอะไร ใน 6 วัน
 
-ใช้ **Task Board** (ระบบตัวอย่างที่รันได้จริง) เป็นสนามฝึกมือ แล้วนำวิธีคิดเดียวกันไปเขียน **Architecture Brief ของระบบในโรงงาน** ที่ทีมเลือก (ARCH-01 ถึง ARCH-06)
+ใช้ **ระบบเบิกอะไหล่** (ระบบตัวอย่างที่รันได้จริง) เป็นสนามฝึกมือ แล้วนำวิธีคิดเดียวกันไปเขียน **Architecture Brief ของระบบในโรงงาน** ที่ทีมเลือก (ARCH-01 ถึง ARCH-06)
 วันเรียนจริงและกำหนดส่งล่าสุดดูที่[หน้าวิชา SEC 3](https://se-rmutl.github.io/engse207-hana-2569/#schedule) เป็นหลัก
 
-| วัน | เรื่อง | Task Board | Architecture Brief ของระบบโรงงาน |
+| วัน | เรื่อง | ระบบเบิกอะไหล่ (แล็บ) | Architecture Brief ของระบบโรงงาน |
 |---|---|---|---|
 | วันที่ 1 · ส. 19 ธ.ค. | มองระบบเป็นสถาปัตยกรรม | v1 Monolith · ลงมือเอง (ที่ราก repo) | เลือกระบบ · ARCH-01 ร่าง |
 | วันที่ 2 · อา. 20 ธ.ค. | คุณภาพของระบบ และการแบ่งชั้น | v1 → v2 Layered · ลงมือเอง | ARCH-01 ฉบับเต็ม (QS 3 ข้อ) |
@@ -46,22 +46,22 @@
 3. **กรอกแบบลงทะเบียนทีม** วางลิงก์ของ repo นี้ แล้วเก็บลิงก์ "แก้ไขคำตอบ" ในหน้าหลังส่ง
 4. **แก้ README นี้** บรรทัดแรกเป็นรหัสทีมและชื่อทีม เติมตารางข้อมูลทีม แล้ว commit
 
-### ทั้งทีม (ช่วงบ่าย) · นำโค้ด Task Board v1 เข้า repo (P01)
+### ทั้งทีม (ช่วงบ่าย) · นำโค้ดระบบเบิกอะไหล่ v1 เข้า repo (P01)
 
 clone repo ทีมลงเครื่อง เปิด Docker Desktop แล้วพิมพ์ที่โฟลเดอร์ repo (Windows ใช้เทอร์มินัล Ubuntu/WSL 2 · macOS ใช้ Terminal)
 
 ```bash
-curl -fsSL https://github.com/se-rmutl/engse207-taskboard/archive/refs/tags/v1-monolith.tar.gz \
+curl -fsSL https://github.com/se-rmutl/engse207-taskboard-bootcamp/archive/refs/tags/v1-monolith.tar.gz \
   | tar -xz --strip-components=1 --exclude='*/README.md' --exclude='*/.gitignore'
 docker compose up -d --build       # ครั้งแรกใช้เวลา 2–5 นาที
 docker compose ps                  # ต้องเห็น app และ db สถานะ running
 ```
 
-เปิด <http://localhost:3000> ต้องเห็นบอร์ด 3 คอลัมน์ แล้ว commit **ก่อนแก้โค้ดใด ๆ** (ระบบตรวจว่าไฟล์ตรงกับต้นฉบับ v1)
+เปิด <http://localhost:3000> ต้องเห็นบอร์ดใบเบิก 3 คอลัมน์และตารางคลังอะไหล่ แล้ว commit **ก่อนแก้โค้ดใด ๆ** (ระบบตรวจว่าไฟล์ตรงกับต้นฉบับ v1)
 
 ```bash
 git add docker-compose.yml .env.example .gitattributes RUN.md app db
-git commit -m "d1: นำ Task Board v1 จาก repo กลาง (ยังไม่แก้โค้ด)"
+git commit -m "d1: นำระบบเบิกอะไหล่ v1 จาก repo กลาง (ยังไม่แก้โค้ด)"
 git push
 ```
 
@@ -74,49 +74,42 @@ git push
 
 ## repo กลาง กับ repo ทีม
 
-| | repo กลาง [`se-rmutl/engse207-taskboard`](https://github.com/se-rmutl/engse207-taskboard) | repo ทีม (repo นี้) |
+| | repo กลาง [`se-rmutl/engse207-taskboard-bootcamp`](https://github.com/se-rmutl/engse207-taskboard-bootcamp) | repo ทีม (repo นี้) |
 |---|---|---|
 | เป็นของ | ผู้สอน (public · อ่านอย่างเดียว) | ทีม (private) |
-| มีอะไร | starter ของ Task Board แต่ละรุ่น หนึ่ง branch ต่อหนึ่งรุ่น (`t02` `t03` `t04` `t05` …) | โค้ด Task Board ของทีม v1–v3 · Architecture Brief ของระบบโรงงาน · บันทึกแล็บ · งานรายคน |
+| มีอะไร | starter ของระบบเบิกอะไหล่ หนึ่ง branch ต่อหนึ่งวันเรียน (`d1` `d2` `d3` …) | โค้ดระบบเบิกอะไหล่ของทีม v1–v3 · Architecture Brief ของระบบโรงงาน · บันทึกแล็บ · งานรายคน |
 | ใช้ทำอะไร | อ่านตัวอย่าง และทดลองเองบนเครื่อง (ไม่ต้องส่ง) | ทำงานกลุ่ม และส่งงานทุกชิ้น |
-
-ชื่อ branch ใน repo กลางมาจากครั้งเรียนของ SEC 1–2 ใช้กับ SEC 3 ดังนี้
-
-| วันของ SEC 3 | branch ใน repo กลาง | รุ่น |
-|---|---|---|
-| วันที่ 1 | `t02` · `t03` | v1 Monolith |
-| วันที่ 2 | `t04` | v2 Layered |
-| วันที่ 3 | `t05` | v3 N-Tier |
 
 **ทดลองเองบนเครื่อง** (ไม่ต้องส่ง)
 
 ```bash
-git clone https://github.com/se-rmutl/engse207-taskboard.git
-cd engse207-taskboard
-git switch t04                     # เลือกรุ่นที่ต้องการ
+git clone https://github.com/se-rmutl/engse207-taskboard-bootcamp.git
+cd engse207-taskboard-bootcamp
+git switch d2                      # เลือกวันที่ต้องการ
 docker compose up -d --build
 ```
 
 แก้หรือทำพังได้ตามสบาย คืนสภาพด้วย `git restore .` · ถ้าระบบใน repo ทีมรันอยู่ ให้ `docker compose down` ฝั่งนั้นก่อน (port ชนกัน)
 **ห้ามคัดลอกทั้ง repo กลางมาทับ repo ทีม** เพราะจะทับ README และไฟล์ของทีม
 
-## โค้ด Task Board ของทีม (ARCH-04)
+## โค้ดระบบเบิกอะไหล่ของทีม (ARCH-04)
 
 เก็บ **หนึ่งโฟลเดอร์ต่อหนึ่งสถาปัตยกรรม** ของเดิมไม่ถูกทับ ทีมจึงเปิดเทียบ v1 v2 v3 กันได้
 
 | โฟลเดอร์ | วัน | สถาปัตยกรรม | starter |
 |---|---|---|---|
-| ราก repo → `v1-monolith/` | วันที่ 1 (ที่ราก) · ย้ายเข้าโฟลเดอร์ในวันที่ 2 | Monolith (app + db) | `t02` · `t03` |
-| `v2-layered/` | วันที่ 2 | Layered (route → service → repository) | `t04` |
-| `v3-ntier/` | วันที่ 3 | Client–Server / N-Tier (web + api + db) | `t05` |
-| ไม่มีใน repo ทีม | วันที่ 4–6 | Cloud · แยกบริการ · Event-Driven | ผู้สอนสาธิต ทุกคนทายผลก่อนแล้วดูผลจริงด้วยกัน |
+| ราก repo → `v1-monolith/` | วันที่ 1 (ที่ราก) · ย้ายเข้าโฟลเดอร์ในวันที่ 2 | Monolith (app + db) | `d1` |
+| `v2-layered/` | วันที่ 2 | Layered (route → service → repository) | `d2` |
+| `v3-ntier/` | วันที่ 3 | Client–Server / N-Tier (web + api + db) | `d3` |
+| ไม่มีใน repo ทีม | วันที่ 4–6 | Cloud · แยกบริการ · Event-Driven | `d4` `d5-split` `d5-event` `d6` ผู้สอนสาธิต ทุกคนทายผลก่อนแล้วดูผลจริงด้วยกัน |
 
-รับรุ่นใหม่ด้วยคำสั่งที่ผู้สอนให้ในวันนั้น (ถ้าต่างจากด้านล่าง ให้ใช้ของวันนั้น) คำสั่งของวันที่ 2 ย้ายของ v1 ที่รากเข้า `v1-monolith/` ให้เอง ประวัติ commit ไม่หาย ไม่ต้องย้ายเอง
+รับรุ่นใหม่ด้วยคำสั่ง `take.sh` (commit งานที่ค้างก่อน) คำสั่งของวันที่ 2 ย้ายของ v1 ที่รากเข้า `v1-monolith/` ให้เอง ประวัติ commit ไม่หาย ไม่ต้องย้ายเอง แล้ว commit ให้ ทีมแค่ `git push`
 
 ```bash
-B=https://raw.githubusercontent.com/se-rmutl/engse207-taskboard/main/tools/take.sh
-curl -fsSL $B | bash -s t04        # วันที่ 2: ย้าย v1 เข้า v1-monolith/ แล้วสร้าง v2-layered/
-curl -fsSL $B | bash -s t05        # วันที่ 3: สร้าง v3-ntier/
+B=https://raw.githubusercontent.com/se-rmutl/engse207-taskboard-bootcamp/main/tools/take.sh
+curl -fsSL $B | bash -s d2               # วันที่ 2: ย้าย v1 เข้า v1-monolith/ แล้วสร้าง v2-layered/
+curl -fsSL $B | bash -s d3               # วันที่ 3: สร้าง v3-ntier/
+curl -fsSL $B | bash -s -- --reset d2    # กู้คืน: เขียนทับ v2-layered/ ด้วย starter (ถามยืนยันก่อน)
 ```
 
 แต่ละโฟลเดอร์รันแยกกัน และมี `RUN.md` บอก port กับคำสั่งของรุ่นนั้น รันทีละรุ่น (`docker compose down` รุ่นเก่าก่อน)

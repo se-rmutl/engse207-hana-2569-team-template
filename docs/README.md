@@ -1,6 +1,6 @@
 # docs/
 
-Architecture Brief ของระบบโรงงาน (ARCH-01 ถึง ARCH-06) บันทึกแล็บ Task Board และสไลด์นำเสนอ
+Architecture Brief ของระบบโรงงาน (ARCH-01 ถึง ARCH-06) บันทึกแล็บระบบเบิกอะไหล่ และสไลด์นำเสนอ
 คัดลอกแม่แบบจาก [`templates/`](../templates/) มาไว้ตาม path เมื่อเริ่มงานชิ้นนั้น ระบบนับเฉพาะไฟล์ใน `main`
 
 | path | งาน | ส่ง |
