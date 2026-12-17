@@ -60,7 +60,7 @@ docker compose ps                  # ต้องเห็น app และ db �
 เปิด <http://localhost:3000> ต้องเห็นบอร์ดใบเบิก 3 คอลัมน์และตารางคลังอะไหล่ แล้ว commit **ก่อนแก้โค้ดใด ๆ** (ระบบตรวจว่าไฟล์ตรงกับต้นฉบับ v1)
 
 ```bash
-git add docker-compose.yml .env.example .gitattributes RUN.md app db
+git add docker-compose.yml .env.example .taskboard .gitattributes RUN.md app db
 git commit -m "d1: นำระบบเบิกอะไหล่ v1 จาก repo กลาง (ยังไม่แก้โค้ด)"
 git push
 ```
